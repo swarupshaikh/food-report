@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Daily Food Distribution</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td, th {
+  border: 1px solid #444;
+  padding: 8px;
+  text-align: center;
+}
+
+.header {
+  background: #f97316;
+  font-weight: bold;
+}
+
+.section {
+  background: #94a3b8;
+  font-weight: bold;
+}
+
+.green { background: #b5c99a; }
+.red { background: #d08c8c; }
+.gray { background: #e5e5e5; }
+.purple { background: #c4b5fd; }
+
+input {
+  width: 80px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-weight: bold;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div id="report">
+
+<table>
+<tr class="header">
+  <td colspan="3">06-05-2026</td>
+</tr>
+
+<tr class="section">
+  <td>Breakfast</td><td>North</td><td>South</td>
+</tr>
+
+<tr class="green">
+  <td>Boiled Egg</td>
+  <td><input id="b_egg_n"></td>
+  <td><input id="b_egg_s"></td>
+</tr>
+
+<tr class="green">
+  <td>Egg with Masala</td>
+  <td><input id="b_masala_n"></td>
+  <td><input id="b_masala_s"></td>
+</tr>
+
+<tr class="gray"><td colspan="3">---</td></tr>
+
+<tr class="section">
+  <td>Lunch</td><td>North</td><td>South</td>
+</tr>
+
+<tr class="green">
+  <td>Boiled Egg</td>
+  <td><input id="l_egg_n"></td>
+  <td><input id="l_egg_s"></td>
+</tr>
+
+<tr class="red">
+  <td>Chicken 40g</td>
+  <td><input id="l_c40_n"></td>
+  <td><input id="l_c40_s"></td>
+</tr>
+
+<tr class="red">
+  <td>Chicken Wings 40g</td>
+  <td><input id="l_wing_n"></td>
+  <td><input id="l_wing_s"></td>
+</tr>
+
+<tr class="red">
+  <td>Chicken 60g</td>
+  <td><input id="l_c60_n"></td>
+  <td><input id="l_c60_s"></td>
+</tr>
+
+<tr class="red">
+  <td>Boneless Chicken 40g</td>
+  <td><input id="l_boneless_n"></td>
+  <td><input id="l_boneless_s"></td>
+</tr>
+
+<tr class="gray"><td colspan="3">---</td></tr>
+
+<tr class="section">
+  <td>Snacks</td><td></td><td></td>
+</tr>
+
+<tr class="red">
+  <td>Boneless Chicken</td>
+  <td><input id="s_boneless_n"></td>
+  <td><input id="s_boneless_s"></td>
+</tr>
+
+<tr class="gray"><td colspan="3">---</td></tr>
+
+<tr class="section purple">
+  <td>Dinner</td><td>South</td><td>North</td>
+</tr>
+
+<tr class="green">
+  <td>Egg</td>
+  <td><input id="d_egg_s"></td>
+  <td><input id="d_egg_n"></td>
+</tr>
+
+<tr class="red">
+  <td>Chicken Lollipop</td>
+  <td><input id="d_loli_s"></td>
+  <td><input id="d_loli_n"></td>
+</tr>
+
+<tr class="red">
+  <td>Chicken 40g</td>
+  <td><input id="d_c40_s"></td>
+  <td><input id="d_c40_n"></td>
+</tr>
+
+<tr class="red">
+  <td>Chicken 60g Boneless</td>
+  <td><input id="d_c60_s"></td>
+  <td><input id="d_c60_n"></td>
+</tr>
+
+</table>
+
+</div>
+
+<button onclick="downloadPDF()">Download PDF</button>
+</div>
+
+<script>
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+
+  html2canvas(document.getElementById("report")).then(canvas => {
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF('p','mm','a4');
+    const imgWidth = 190;
+    const pageHeight = 295;
+    const imgHeight = canvas.height * imgWidth / canvas.width;
+
+    pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+    pdf.save("Food_Report.pdf");
+  });
+}
+</script>
+
+</body>
+</html>
